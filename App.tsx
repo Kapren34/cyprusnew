@@ -87,35 +87,35 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-20 text-center">
-        <div className="inline-flex items-center space-x-3 bg-white/5 backdrop-blur-xl px-5 py-2.5 rounded-full mb-8 border border-white/20">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-20 text-center">
+        <div className="inline-flex items-center space-x-3 bg-white/5 backdrop-blur-xl px-4 sm:px-5 py-2 sm:py-2.5 rounded-full mb-6 sm:mb-8 border border-white/20">
           <span className="flex h-3 w-3 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
           </span>
-          <span className="text-xs md:text-sm font-black tracking-[0.2em] uppercase text-white">Akdeniz'in Yıldızı Kıbrıs'tasınız</span>
+          <span className="text-[10px] sm:text-xs md:text-sm font-black tracking-[0.2em] uppercase text-white">Akdeniz'in Yıldızı Kıbrıs'tasınız</span>
         </div>
         
-        <h1 className="text-5xl md:text-[7rem] font-black mb-8 leading-[0.9] tracking-tighter text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-[5rem] lg:text-[7rem] font-black mb-6 sm:mb-8 leading-[0.95] sm:leading-[0.9] tracking-tighter text-white">
           Cyprus New Tour ile Kıbrıs'ı <br/>
           <span className="text-transparent bg-clip-text gold-gradient drop-shadow-2xl">Ayrıcalıklı</span> Yaşayın
         </h1>
         
-        <p className="text-xl md:text-3xl text-gray-200 max-w-4xl mx-auto mb-14 leading-relaxed font-light tracking-tight">
+        <p className="text-base sm:text-lg md:text-2xl lg:text-3xl text-gray-200 max-w-4xl mx-auto mb-10 sm:mb-12 md:mb-14 leading-relaxed font-light tracking-tight">
           Bilet ve Sigorta İşlemlerinizde <span className="font-bold border-b-2 border-orange-500">Resmi ve Hızlı</span> Çözüm Noktanız.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center space-y-5 sm:space-y-0 sm:space-x-8">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 md:space-x-8">
           <a 
             href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(DEFAULT_WHATSAPP_MSG)}`}
-            className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white text-xl font-black px-14 py-7 rounded-[2rem] flex items-center justify-center space-x-4 transition-all transform hover:scale-105 shadow-[0_25px_60px_-15px_rgba(234,88,12,0.5)]"
+            className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white text-lg sm:text-xl font-black px-10 sm:px-14 py-5 sm:py-7 rounded-[2rem] flex items-center justify-center space-x-3 sm:space-x-4 transition-all transform hover:scale-105 shadow-[0_25px_60px_-15px_rgba(234,88,12,0.5)]"
           >
             <MessageCircle className="w-8 h-8" />
             <span>Anında WhatsApp Destek</span>
           </a>
           <a 
             href="#hizmetler"
-            className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white text-xl font-bold px-14 py-7 rounded-[2rem] border border-white/20 backdrop-blur-xl transition-all flex items-center justify-center group"
+            className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white text-lg sm:text-xl font-bold px-10 sm:px-14 py-5 sm:py-7 rounded-[2rem] border border-white/20 backdrop-blur-xl transition-all flex items-center justify-center group"
           >
             <span>Hizmetlerimizi Keşfet</span>
             <ArrowRight className="ml-3 w-7 h-7 group-hover:translate-x-3 transition-transform" />
@@ -138,25 +138,25 @@ const Services = () => {
   ];
 
   return (
-    <section id="hizmetler" className="py-32 bg-[#050505]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-24">
+    <section id="hizmetler" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="text-center mb-16 sm:mb-20 md:mb-24">
           <div className="inline-block p-4 bg-orange-600/10 rounded-3xl mb-6 text-orange-500">
             <Compass size={40} className="animate-[spin_4s_linear_infinite]" />
           </div>
-          <h2 className="text-4xl md:text-7xl font-black text-white mb-8 tracking-tighter">İhtiyacınız Olan <span className="text-orange-500">Her Şey</span></h2>
-          <p className="text-gray-500 text-xl font-light max-w-2xl mx-auto">Kıbrıs seyahatinizi sorunsuz, güvenli ve dijital bir deneyime dönüştürüyoruz.</p>
+          <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 sm:mb-8 tracking-tighter">İhtiyacınız Olan <span className="text-orange-500">Her Şey</span></h2>
+          <p className="text-gray-500 text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto">Kıbrıs seyahatinizi sorunsuz, güvenli ve dijital bir deneyime dönüştürüyoruz.</p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
           {SERVICES.map((s, i) => (
-            <div key={i} className="group relative bg-[#0f0f0f] rounded-[4rem] border border-gray-800/30 hover:border-orange-500/50 transition-all duration-700 overflow-hidden shadow-2xl min-h-[500px]">
+            <div key={i} className="group relative bg-[#0f0f0f] rounded-[2.5rem] sm:rounded-[3rem] lg:rounded-[4rem] border border-gray-800/30 hover:border-orange-500/50 transition-all duration-700 overflow-hidden shadow-2xl min-h-[420px] sm:min-h-[480px] lg:min-h-[500px]">
               <div className="absolute inset-0 z-0">
                 <img src={serviceImages[i]} className="w-full h-full object-cover opacity-20 group-hover:opacity-40 group-hover:scale-110 transition-all duration-1000" alt={s.title} />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/80 to-transparent"></div>
               </div>
               
-              <div className="relative z-10 p-14 h-full flex flex-col justify-between">
+              <div className="relative z-10 p-8 sm:p-10 lg:p-14 h-full flex flex-col justify-between">
                 <div>
                   <div className="mb-10 transform group-hover:-translate-y-2 transition-transform duration-500">
                     <div className="bg-orange-600/20 w-20 h-20 rounded-3xl flex items-center justify-center text-orange-500 shadow-xl group-hover:bg-orange-600 group-hover:text-white transition-all">
@@ -189,7 +189,7 @@ const ALTINKUM_IMG = "https://kibris101.com/wp-content/uploads/Golden-Beach-Alti
 const BESPARMAK_IMG = "https://www.visitncy.com/wp-content/uploads/2020/04/Besparmak-Mountains1.jpg";
 
 const ImageDivider = () => (
-  <section className="relative h-[500px] md:h-[800px] overflow-hidden">
+  <section className="relative h-[320px] sm:h-[420px] md:h-[600px] lg:h-[800px] overflow-hidden">
     <div className="absolute inset-0 bg-fixed bg-cover bg-center" style={{ backgroundImage: `url('${GIRNE_SPECIAL_IMG}')` }}>
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center">
         <div className="container mx-auto px-6">
@@ -225,24 +225,24 @@ const Gallery = () => {
   ];
 
   return (
-    <section id="galeri" className="py-32 bg-[#050505]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+    <section id="galeri" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-16 md:mb-20 gap-8">
           <div className="max-w-xl">
             <div className="flex items-center space-x-3 text-orange-500 mb-6">
               <Camera size={24} />
               <span className="font-black uppercase tracking-[0.3em] text-sm">Görsel Tur</span>
             </div>
-            <h3 className="text-4xl md:text-6xl font-black text-white">Adanın <span className="text-orange-500">En Şık</span> Köşeleri</h3>
+            <h3 className="text-3xl sm:text-4xl md:text-6xl font-black text-white">Adanın <span className="text-orange-500">En Şık</span> Köşeleri</h3>
           </div>
-          <p className="text-gray-500 text-lg font-light md:max-w-xs italic text-right">
+          <p className="text-gray-500 text-base sm:text-lg font-light md:max-w-xs italic md:text-right">
             Siz sadece anın tadını çıkarın, ulaşım ve güvenliğinizi biz hallederiz.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {locations.map((loc, i) => (
-            <div key={i} className="group relative h-[500px] rounded-[3rem] overflow-hidden shadow-2xl cursor-pointer">
+            <div key={i} className="group relative h-[320px] sm:h-[420px] md:h-[500px] rounded-[2.5rem] sm:rounded-[3rem] overflow-hidden shadow-2xl cursor-pointer">
               <img src={loc.img} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000" alt={loc.name} />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
               <div className="absolute bottom-10 left-10">
@@ -259,18 +259,18 @@ const Gallery = () => {
 
 const WhyUs = () => {
   return (
-    <section id="neden-biz" className="py-32 relative overflow-hidden bg-[#080808]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="bg-[#0f0f0f] p-12 md:p-28 rounded-[5rem] border border-white/5 relative overflow-hidden shadow-3xl">
+    <section id="neden-biz" className="py-20 sm:py-24 md:py-32 relative overflow-hidden bg-[#080808]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="bg-[#0f0f0f] p-8 sm:p-12 md:p-20 lg:p-28 rounded-[3.5rem] sm:rounded-[4.5rem] lg:rounded-[5rem] border border-white/5 relative overflow-hidden shadow-3xl">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-600/10 blur-[180px] -z-10 rounded-full"></div>
           
-          <div className="flex flex-col lg:flex-row items-center gap-24">
+          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
             <div className="lg:w-1/2">
-              <span className="text-orange-500 font-black tracking-widest uppercase text-sm mb-8 block">Neden Kıbrıs'ın Tercihiyiz?</span>
-              <h2 className="text-4xl md:text-7xl font-black text-white mb-12 leading-tight tracking-tighter">
+              <span className="text-orange-500 font-black tracking-widest uppercase text-xs sm:text-sm mb-6 sm:mb-8 block">Neden Kıbrıs'ın Tercihiyiz?</span>
+              <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white mb-8 sm:mb-10 md:mb-12 leading-tight tracking-tighter">
                 Yeni Nesil <br/> <span className="text-orange-600">Acente Deneyimi</span>
               </h2>
-              <div className="grid sm:grid-cols-2 gap-12">
+              <div className="grid sm:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
                 {FEATURES.map((f, i) => (
                   <div key={i} className="flex flex-col space-y-5 group">
                     <div className="bg-white/5 w-16 h-16 rounded-[1.5rem] flex items-center justify-center text-orange-500 group-hover:bg-orange-600 group-hover:text-white group-hover:rotate-6 transition-all duration-300 shadow-lg">
@@ -315,28 +315,28 @@ const QuoteForm = () => {
   };
 
   return (
-    <section id="teklif-al" className="py-32 bg-[#050505]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-24 items-center">
+    <section id="teklif-al" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24 items-center">
           <div className="md:w-1/2">
-            <h2 className="text-5xl md:text-8xl font-black text-white mb-10 tracking-tighter">Dakikalar <br/>İçinde <span className="text-orange-600 italic">Hazırız</span></h2>
-            <p className="text-gray-400 text-xl md:text-2xl mb-14 leading-relaxed font-light tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-black text-white mb-8 sm:mb-10 tracking-tighter">Dakikalar <br/>İçinde <span className="text-orange-600 italic">Hazırız</span></h2>
+            <p className="text-gray-400 text-base sm:text-lg md:text-2xl mb-10 sm:mb-12 md:mb-14 leading-relaxed font-light tracking-tight">
               Zamanınız değerli. Formu doldurun, saniyeler içinde WhatsApp üzerinden uzman ekibimiz en şeffaf fiyatları size sunsun.
             </p>
             
-            <div className="grid grid-cols-2 gap-8 mb-14">
-              <div className="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+            <div className="grid grid-cols-2 gap-4 sm:gap-8 mb-10 sm:mb-12 md:mb-14">
+              <div className="bg-white/5 p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-white/10">
                 <div className="text-orange-500 font-black text-4xl mb-2 tracking-tighter">10dk</div>
                 <p className="text-gray-500 text-xs font-bold uppercase tracking-widest">Maksimum İşlem</p>
               </div>
-              <div className="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+              <div className="bg-white/5 p-5 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] border border-white/10">
                 <div className="text-green-500 font-black text-4xl mb-2 tracking-tighter">%100</div>
                 <p className="text-gray-500 text-xs font-bold uppercase tracking-widest">Dijital Teslimat</p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-6 p-8 bg-orange-600/5 rounded-[3rem] border border-orange-600/20">
-              <div className="w-16 h-16 bg-orange-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><Phone size={32}/></div>
+            <div className="flex items-center space-x-4 sm:space-x-6 p-6 sm:p-8 bg-orange-600/5 rounded-[2.5rem] sm:rounded-[3rem] border border-orange-600/20">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-orange-600 rounded-2xl flex items-center justify-center text-white shadow-xl"><Phone size={28}/></div>
               <div>
                 <div className="text-gray-500 font-black uppercase text-[10px] tracking-[0.3em] mb-1">Müşteri Hattı</div>
                 <div className="text-white font-black text-3xl tracking-tighter">{DISPLAY_PHONE}</div>
@@ -344,7 +344,7 @@ const QuoteForm = () => {
             </div>
           </div>
 
-          <div className="md:w-1/2 w-full bg-[#0f0f0f] p-10 md:p-20 rounded-[5rem] border border-gray-800 shadow-3xl relative overflow-hidden">
+          <div className="md:w-1/2 w-full bg-[#0f0f0f] p-8 sm:p-10 md:p-16 lg:p-20 rounded-[3.5rem] sm:rounded-[4.5rem] lg:rounded-[5rem] border border-gray-800 shadow-3xl relative overflow-hidden">
             <div className="absolute -top-32 -right-32 w-80 h-80 bg-orange-600/10 blur-[120px]"></div>
             <form onSubmit={handleSubmit} className="relative z-10 space-y-10">
               <div className="grid sm:grid-cols-2 gap-10">
@@ -407,13 +407,13 @@ const QuoteForm = () => {
 
 const Testimonials = () => {
   return (
-    <section className="py-32 bg-[#080808]">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-24">
+    <section className="py-20 sm:py-24 md:py-32 bg-[#080808]">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="text-center mb-16 sm:mb-20 md:mb-24">
           <span className="text-orange-500 font-black tracking-widest uppercase text-xs mb-6 block">Yolcularımızın Deneyimleri</span>
-          <h3 className="text-4xl md:text-7xl font-black text-white tracking-tighter">Bizi Tercih Edenler</h3>
+          <h3 className="text-3xl sm:text-4xl md:text-7xl font-black text-white tracking-tighter">Bizi Tercih Edenler</h3>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
           {TESTIMONIALS.map((t) => (
             <div key={t.id} className="bg-[#121212] p-12 rounded-[4rem] border border-white/5 hover:bg-[#161616] hover:border-orange-500/30 transition-all flex flex-col justify-between group shadow-2xl h-full">
               <div>
@@ -516,9 +516,9 @@ const AnimatedStat: React.FC<AnimatedStatProps> = ({
 
 const About = () => {
   return (
-    <section id="hakkimizda" className="py-32 bg-[#050505] overflow-hidden">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-28">
+    <section id="hakkimizda" className="py-20 sm:py-24 md:py-32 bg-[#050505] overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-28">
           <div className="lg:w-1/2 relative">
             <div className="absolute -inset-20 bg-orange-600/10 blur-[150px] rounded-full animate-pulse"></div>
             <img 
@@ -534,9 +534,9 @@ const About = () => {
             </div>
           </div>
           <div className="lg:w-1/2">
-            <span className="text-orange-500 font-black tracking-widest uppercase mb-8 block text-sm">Biz Kimiz?</span>
-            <h3 className="text-4xl md:text-8xl font-black text-white mb-12 leading-[0.9] tracking-tighter">Dijitalin Gücü, <br/> Adanın <span className="text-orange-600">Güveni</span></h3>
-            <p className="text-gray-400 text-2xl leading-relaxed mb-12 font-light tracking-tight">
+            <span className="text-orange-500 font-black tracking-widest uppercase mb-6 sm:mb-8 block text-xs sm:text-sm">Biz Kimiz?</span>
+            <h3 className="text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-black text-white mb-8 sm:mb-10 md:mb-12 leading-[1] sm:leading-[0.9] tracking-tighter">Dijitalin Gücü, <br/> Adanın <span className="text-orange-600">Güveni</span></h3>
+            <p className="text-gray-400 text-base sm:text-lg md:text-2xl leading-relaxed mb-10 sm:mb-12 font-light tracking-tight">
               CyprusNewTour, klasik acentecilik anlayışını bir kenara itip, hızı ve güveni odağına alan yeni nesil bir seyahat ağıdır. Adadaki her ihtiyacınızda teknoloji ve uzmanlığımızı birleştiriyoruz.
             </p>
             <div className="grid grid-cols-2 gap-12">
@@ -566,9 +566,9 @@ const About = () => {
 
 const Footer = () => {
   return (
-    <footer className="bg-[#050505] pt-32 pb-16 border-t border-gray-900">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid md:grid-cols-4 gap-20 mb-28">
+    <footer className="bg-[#050505] pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 border-t border-gray-900">
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid md:grid-cols-4 gap-12 lg:gap-20 mb-16 sm:mb-24 md:mb-28">
           <div className="col-span-1 md:col-span-1">
              <div className="flex items-center space-x-3 mb-12">
               <div className="bg-orange-600 p-2.5 rounded-2xl shadow-xl">
@@ -621,7 +621,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        <div className="pt-16 border-t border-gray-900 flex flex-col md:row justify-between items-center text-gray-600 text-[10px] font-black tracking-[0.4em] uppercase">
+        <div className="pt-10 sm:pt-12 md:pt-16 border-t border-gray-900 flex flex-col md:flex-row justify-between items-center text-gray-600 text-[10px] font-black tracking-[0.4em] uppercase">
           <p className="mb-6 md:mb-0">&copy; {new Date().getFullYear()} CyprusNewTour. Premium Service Experience.</p>
           <div className="flex space-x-12">
             <a href="#" className="hover:text-white transition-colors">HIZLI</a>
@@ -636,7 +636,7 @@ const Footer = () => {
 const WhatsAppFloating = () => (
   <a 
     href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(DEFAULT_WHATSAPP_MSG)}`}
-    className="fixed bottom-10 right-10 z-[100] bg-[#25D366] text-white p-6 rounded-[2rem] shadow-[0_30px_70px_rgba(37,211,102,0.5)] hover:scale-110 active:scale-95 transition-all group flex items-center space-x-4"
+    className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-10 md:right-10 z-[100] bg-[#25D366] text-white p-4 sm:p-5 md:p-6 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(37,211,102,0.5)] hover:scale-110 active:scale-95 transition-all group flex items-center space-x-3 sm:space-x-4 max-w-[80vw]"
   >
     <div className="max-w-0 group-hover:max-w-xs overflow-hidden transition-all duration-500 whitespace-nowrap">
       <span className="font-black tracking-tight text-lg pr-2">Anında Mesaj Gönder</span>
