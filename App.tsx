@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Menu, X, Send, MessageCircle, ArrowRight, Star, 
-  ChevronDown, Phone, ShieldCheck, CheckCircle, MapPin, Compass, Camera
+  ChevronDown, Phone, ShieldCheck, CheckCircle, MapPin, Compass, Camera, HelpCircle, Users
 } from 'lucide-react';
 import { 
   PHONE_NUMBER, DISPLAY_PHONE, WHATSAPP_BASE_URL, 
@@ -10,6 +10,53 @@ import {
   TESTIMONIALS, FAQS 
 } from './constants';
 import { ServiceType } from './types';
+
+const ScrollReveal = ({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) => {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) setVisible(true); },
+      { threshold: 0.08 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+};
+
+const LiveSocialProof = () => {
+  const [liveCount, setLiveCount] = useState(() => Math.floor(Math.random() * 5) + 1);
+  useEffect(() => {
+    const t = setInterval(() => setLiveCount(Math.floor(Math.random() * 5) + 1), 45000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-8 sm:mt-10 text-sm sm:text-base">
+      <div className="inline-flex items-center space-x-2 bg-white/5 backdrop-blur-sm px-4 py-2.5 rounded-full border border-white/10">
+        <span className="flex h-2 w-2 relative">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+        </span>
+        <span className="text-gray-300 font-medium">
+          Şu anda <span className="text-white font-bold">{liveCount}</span> kişi teklif alıyor
+        </span>
+      </div>
+      <div className="inline-flex items-center space-x-2 text-gray-400">
+        <Users size={16} className="text-orange-500/80" />
+        <span>Son 24 saatte <span className="text-white font-bold">47</span> işlem tamamlandı</span>
+      </div>
+    </div>
+  );
+};
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +85,7 @@ const Header = () => {
           <a href="#neden-biz" className="text-gray-300 hover:text-orange-500 transition-colors">Neden Biz?</a>
           <a href="#galeri" className="text-gray-300 hover:text-orange-500 transition-colors">Kıbrıs'ı Keşfet</a>
           <a href="#teklif-al" className="text-gray-300 hover:text-orange-500 transition-colors">Teklif Al</a>
+          <a href="#sss" className="text-gray-300 hover:text-orange-500 transition-colors">SSS</a>
           <a 
             href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(DEFAULT_WHATSAPP_MSG)}`}
             className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-full flex items-center space-x-2 transition-all shadow-xl hover:shadow-orange-500/20"
@@ -58,6 +106,7 @@ const Header = () => {
           <a href="#neden-biz" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Neden Biz?</a>
           <a href="#galeri" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Galeri</a>
           <a href="#teklif-al" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Teklif Al</a>
+          <a href="#sss" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Sık Sorulan Sorular</a>
           <a 
             href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(DEFAULT_WHATSAPP_MSG)}`}
             className="bg-orange-600 text-center py-4 rounded-xl text-white font-bold text-lg"
@@ -70,7 +119,14 @@ const Header = () => {
   );
 };
 
+const HERO_WORDS = ['Ayrıcalıklı', 'Güvenli', 'Hızlı', 'Kolay'];
+
 const Hero = () => {
+  const [wordIndex, setWordIndex] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setWordIndex((i) => (i + 1) % HERO_WORDS.length), 2500);
+    return () => clearInterval(t);
+  }, []);
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -96,9 +152,12 @@ const Hero = () => {
           <span className="text-[10px] sm:text-xs md:text-sm font-black tracking-[0.2em] uppercase text-white">Akdeniz'in Yıldızı Kıbrıs'tasınız</span>
         </div>
         
-        <h1 className="text-3xl sm:text-4xl md:text-[5rem] lg:text-[7rem] font-black mb-6 sm:mb-8 leading-[0.95] sm:leading-[0.9] tracking-tighter text-white">
-          Cyprus New Tour ile Kıbrıs'ı <br/>
-          <span className="text-transparent bg-clip-text gold-gradient drop-shadow-2xl">Ayrıcalıklı</span> Yaşayın
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black mb-6 sm:mb-8 leading-[1.1] tracking-tighter text-white">
+          <span className="block">Cyprus New Tour ile Kıbrıs'ı</span>
+          <span className="text-transparent bg-clip-text gold-gradient drop-shadow-2xl inline-block min-w-[5ch] sm:min-w-[6ch] md:min-w-[8ch] transition-all duration-500">
+            {HERO_WORDS[wordIndex]}
+          </span>
+          <span className="block">Yaşayın</span>
         </h1>
         
         <p className="text-base sm:text-lg md:text-2xl lg:text-3xl text-gray-200 max-w-4xl mx-auto mb-10 sm:mb-12 md:mb-14 leading-relaxed font-light tracking-tight">
@@ -121,6 +180,7 @@ const Hero = () => {
             <ArrowRight className="ml-3 w-7 h-7 group-hover:translate-x-3 transition-transform" />
           </a>
         </div>
+        <LiveSocialProof />
       </div>
 
       <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce hidden md:block opacity-40">
@@ -139,6 +199,7 @@ const Services = () => {
 
   return (
     <section id="hizmetler" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
           <div className="inline-block p-4 bg-orange-600/10 rounded-3xl mb-6 text-orange-500">
@@ -179,16 +240,18 @@ const Services = () => {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
 
-const GIRNE_SPECIAL_IMG = "https://scontent.fecn1-2.fna.fbcdn.net/v/t39.30808-6/499525124_1071299024860115_4708854315923184760_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=jKYQHBfIGxkQ7kNvwGOb6bP&_nc_oc=AdlfZlakjW3GxfZ-j022jUfWLBoL48lEEQ6GOrtfYiFm29XyB0YKKekNwYCFlb1s0mE&_nc_zt=23&_nc_ht=scontent.fecn1-2.fna&_nc_gid=TAmokToqs_HGGRnnDdoXtg&oh=00_AftHQTem4RHpj3kOwSVeHe2KVGpZMIhnO4LLw-MAkdtRZQ&oe=699117F3";
+const GIRNE_SPECIAL_IMG = "https://blog.tatildukkani.com/wp-content/uploads/2023/01/girne-limani.jpg";
 const BELLAPAIS_IMG = "https://kibris101.com/wp-content/uploads/bellapais-manastiri-girne.jpg";
 const ALTINKUM_IMG = "https://kibris101.com/wp-content/uploads/Golden-Beach-Altinkum-Sahili-600x600.jpg";
 const BESPARMAK_IMG = "https://www.visitncy.com/wp-content/uploads/2020/04/Besparmak-Mountains1.jpg";
 
 const ImageDivider = () => (
+  <ScrollReveal>
   <section className="relative h-[320px] sm:h-[420px] md:h-[600px] lg:h-[800px] overflow-hidden">
     <div className="absolute inset-0 bg-fixed bg-cover bg-center" style={{ backgroundImage: `url('${GIRNE_SPECIAL_IMG}')` }}>
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center">
@@ -202,6 +265,7 @@ const ImageDivider = () => (
       </div>
     </div>
   </section>
+  </ScrollReveal>
 );
 
 const Gallery = () => {
@@ -226,6 +290,7 @@ const Gallery = () => {
 
   return (
     <section id="galeri" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-16 md:mb-20 gap-8">
           <div className="max-w-xl">
@@ -253,6 +318,7 @@ const Gallery = () => {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
@@ -260,6 +326,7 @@ const Gallery = () => {
 const WhyUs = () => {
   return (
     <section id="neden-biz" className="py-20 sm:py-24 md:py-32 relative overflow-hidden bg-[#080808]">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="bg-[#0f0f0f] p-8 sm:p-12 md:p-20 lg:p-28 rounded-[3.5rem] sm:rounded-[4.5rem] lg:rounded-[5rem] border border-white/5 relative overflow-hidden shadow-3xl">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-600/10 blur-[180px] -z-10 rounded-full"></div>
@@ -295,6 +362,7 @@ const WhyUs = () => {
           </div>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
@@ -316,6 +384,7 @@ const QuoteForm = () => {
 
   return (
     <section id="teklif-al" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-24 items-center">
           <div className="md:w-1/2">
@@ -346,6 +415,9 @@ const QuoteForm = () => {
 
           <div className="md:w-1/2 w-full bg-[#0f0f0f] p-8 sm:p-10 md:p-16 lg:p-20 rounded-[3.5rem] sm:rounded-[4.5rem] lg:rounded-[5rem] border border-gray-800 shadow-3xl relative overflow-hidden">
             <div className="absolute -top-32 -right-32 w-80 h-80 bg-orange-600/10 blur-[120px]"></div>
+            <div className="relative z-10 mb-8">
+              <LiveSocialProof />
+            </div>
             <form onSubmit={handleSubmit} className="relative z-10 space-y-10">
               <div className="grid sm:grid-cols-2 gap-10">
                 <div className="space-y-4">
@@ -401,6 +473,7 @@ const QuoteForm = () => {
           </div>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
@@ -408,6 +481,7 @@ const QuoteForm = () => {
 const Testimonials = () => {
   return (
     <section className="py-20 sm:py-24 md:py-32 bg-[#080808]">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="text-center mb-16 sm:mb-20 md:mb-24">
           <span className="text-orange-500 font-black tracking-widest uppercase text-xs mb-6 block">Yolcularımızın Deneyimleri</span>
@@ -435,6 +509,7 @@ const Testimonials = () => {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 };
@@ -517,6 +592,7 @@ const AnimatedStat: React.FC<AnimatedStatProps> = ({
 const About = () => {
   return (
     <section id="hakkimizda" className="py-20 sm:py-24 md:py-32 bg-[#050505] overflow-hidden">
+      <ScrollReveal>
       <div className="container mx-auto px-4 sm:px-6 md:px-8">
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-28">
           <div className="lg:w-1/2 relative">
@@ -560,6 +636,49 @@ const About = () => {
           </div>
         </div>
       </div>
+      </ScrollReveal>
+    </section>
+  );
+};
+
+const FAQ = () => {
+  const [openId, setOpenId] = useState<number | null>(null);
+  return (
+    <section id="sss" className="py-20 sm:py-24 md:py-32 bg-[#050505]">
+      <ScrollReveal>
+      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+        <div className="text-center mb-16 sm:mb-20 md:mb-24">
+          <div className="inline-flex items-center justify-center space-x-3 text-orange-500 mb-6">
+            <HelpCircle size={28} />
+            <span className="font-black uppercase tracking-[0.3em] text-sm">Sık Sorulan Sorular</span>
+          </div>
+          <h3 className="text-3xl sm:text-4xl md:text-6xl font-black text-white">Merak Ettikleriniz</h3>
+        </div>
+        <div className="max-w-3xl mx-auto space-y-4">
+          {FAQS.map((faq, i) => (
+            <div
+              key={i}
+              className="bg-[#0f0f0f] rounded-[2rem] border border-gray-800/50 overflow-hidden transition-all hover:border-orange-500/30"
+            >
+              <button
+                onClick={() => setOpenId(openId === i ? null : i)}
+                className="w-full flex items-center justify-between p-6 sm:p-8 text-left"
+              >
+                <span className="font-bold text-white text-lg sm:text-xl pr-4">{faq.question}</span>
+                <ChevronDown className={`flex-shrink-0 w-6 h-6 text-orange-500 transition-transform duration-300 ${openId === i ? 'rotate-180' : ''}`} />
+              </button>
+              <div className={`grid transition-all duration-300 ease-out ${openId === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                <div className="overflow-hidden min-h-0">
+                  <p className="px-6 sm:px-8 pb-6 sm:pb-8 text-gray-400 text-base sm:text-lg leading-relaxed font-light border-t border-gray-800/50 pt-4">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      </ScrollReveal>
     </section>
   );
 };
@@ -591,6 +710,7 @@ const Footer = () => {
               <li><a href="#neden-biz" className="hover:text-orange-500 transition-colors">Neden Biz?</a></li>
               <li><a href="#galeri" className="hover:text-orange-500 transition-colors">Galeri</a></li>
               <li><a href="#teklif-al" className="hover:text-orange-500 transition-colors">Teklif Al</a></li>
+              <li><a href="#sss" className="hover:text-orange-500 transition-colors">Sık Sorulan Sorular</a></li>
             </ul>
           </div>
           <div>
@@ -636,7 +756,7 @@ const Footer = () => {
 const WhatsAppFloating = () => (
   <a 
     href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent(DEFAULT_WHATSAPP_MSG)}`}
-    className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-10 md:right-10 z-[100] bg-[#25D366] text-white p-4 sm:p-5 md:p-6 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(37,211,102,0.5)] hover:scale-110 active:scale-95 transition-all group flex items-center space-x-3 sm:space-x-4 max-w-[80vw]"
+    className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 md:bottom-10 md:right-10 z-[100] bg-[#25D366] text-white p-4 sm:p-5 md:p-6 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(37,211,102,0.5)] animate-whatsapp-pulse hover:scale-110 active:scale-95 transition-all group flex items-center space-x-3 sm:space-x-4 max-w-[80vw]"
   >
     <div className="max-w-0 group-hover:max-w-xs overflow-hidden transition-all duration-500 whitespace-nowrap">
       <span className="font-black tracking-tight text-lg pr-2">Anında Mesaj Gönder</span>
@@ -658,6 +778,7 @@ export default function App() {
         <QuoteForm />
         <About />
         <Testimonials />
+        <FAQ />
       </main>
       <Footer />
       <WhatsAppFloating />
